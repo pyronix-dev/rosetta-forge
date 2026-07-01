@@ -1,0 +1,20 @@
+# Rosetta Forge — challenge configuration
+name: rosetta-forge
+title: "Rosetta Forge — Grammar Induction for a Constructed Language"
+domain: nlp
+
+complexity: high
+grade_direction: maximize
+min_score: 0.0
+max_score: 1.0
+
+# Reference points (see baseline.py / grade.py):
+#   retrieval baseline      ~ 0.17
+#   IBM-1 statistical MT     ~ 0.22
+#   strong-inducer proxy     ~ 0.45  (fails only the withheld interactions)
+#   target for strong models ~ 0.40 - 0.50
+#   oracle (true grammar)    = 1.00
+
+metric: "mean(0.6*exact_match + 0.4*chrF) over test sentences"
+license: CC0-1.0
+seed: 20260701
