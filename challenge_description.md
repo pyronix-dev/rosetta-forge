@@ -12,8 +12,8 @@ The test set (`test.csv`) contains 1,000 English sentences whose Ilvaric
 translation you must produce. The catch: the test sentences deliberately use
 **grammatical feature combinations that never appear together in training**
 (for example *future tense together with negation*, or *negation on a plural
-subject*, or *a numeral attached to the object*, or *two adjectives on a definite
-plural noun*). Every individual word and every individual grammatical feature is
+subject*, or *two adjectives on a definite plural noun*). Every individual word
+and every individual grammatical feature is
 attested in training — only their **combinations** are new. Success therefore
 requires genuine, systematic rule induction rather than memorisation.
 
@@ -87,6 +87,43 @@ Submit a CSV with one row per test sentence:
 - Must contain exactly **1,000 rows** (one per test sentence)
 - Must include a header row
 - The prediction column must be named `ilvaric` (`prediction` is also accepted)
+
+**Example `submission.csv`** (values below are illustrative, not the answers):
+
+```csv
+id,ilvaric
+0,ilbokuni runeki rafi wozurude
+1,dabuson netamavayima
+2,tefaron newomakayima
+...
+999,ilrakawon vizopu tazuze
+```
+
+Each `id` must match a row in `test.csv`, and each `ilvaric` value is your
+predicted translation string (space-separated Ilvaric words, case-insensitive).
+
+## Restrictions — do not use
+
+This challenge measures whether a system can **induce Ilvaric's grammar from the
+provided `train.csv` alone**. To keep results meaningful, submissions must not:
+
+- **Use any external data or resources.** Ilvaric is invented for this
+  challenge; there is no legitimate outside corpus, dictionary, or pretrained
+  Ilvaric knowledge. Train only on `public/train.csv`.
+- **Reconstruct or reuse the generator.** Do not use `grammar.py`,
+  `make_raw.py`, the generation seed (`20260701`), or any reverse-engineered
+  copy of the rule set to produce answers. The grader's ground truth
+  (`private/answers.csv`) must never be accessed, reconstructed, or guessed from
+  the generator.
+- **Hard-code or memorise the test targets.** Predictions must come from a model
+  or algorithm that generalises, not from a lookup table of specific test
+  sentences.
+- **Rely on libraries outside the Kaggle Python image** (`pandas`, `numpy`,
+  `scikit-learn`, `xgboost`, `lightgbm`, `tensorflow`, `pytorch`, etc.).
+
+Allowed: any modelling approach — statistical MT, sequence-to-sequence neural
+networks, in-context learning, or hand-written rule inducers — as long as it
+learns from `train.csv` and does not touch the generator or the private answers.
 
 ## Difficulty
 Shallow baselines score low (nearest-neighbour retrieval ≈ 0.17, IBM-Model-1
